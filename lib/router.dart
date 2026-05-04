@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'screen/home.dart';
+import 'screens/home.dart';
 
 
 final _homeRoute = GoRoute(

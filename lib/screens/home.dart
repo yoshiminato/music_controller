@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import 'package:music_controller/state/home_content.dart';
+import 'package:music_controller/providers/home_content.dart';
 
 import 'search.dart';
 import 'library.dart';

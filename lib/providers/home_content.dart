@@ -1,10 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:music_controller/model/home_content_type.dart';
-
-// final homeContentTypeProvider = StateProvider<HomeContentType>((ref) {
-//   return HomeContentType.search; // 初期値はsearchに設定
-// });
-
+import 'package:music_controller/models/home_content_type.dart';
 
 part 'home_content.g.dart';
 
