@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class SearchScreen extends HookWidget {
   const SearchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+
+    final String? apiKey = dotenv.get('YOUTUBE_API_KEY');
 
     final seachTextField = TextField(
       decoration: InputDecoration(
@@ -37,6 +40,7 @@ class SearchScreen extends HookWidget {
           padding: const EdgeInsets.all(8.0),
           child: seachTextField,
         ),
+        Text("API Key: $apiKey"),
         Expanded(child: list),
       ],
     );
