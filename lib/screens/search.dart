@@ -8,6 +8,8 @@ import 'package:music_controller/models/search_state.dart';
 import 'package:music_controller/providers/search_state.dart';
 import 'package:music_controller/services/youtube.dart';
 
+import 'package:music_controller/providers/player.dart';
+
 class SearchScreen extends HookConsumerWidget {
   const SearchScreen({super.key});
 
@@ -66,6 +68,15 @@ class SearchScreen extends HookConsumerWidget {
           leading: Image.network(searchState.results[index].thumbnailUrl),
           title: Text(searchState.results[index].title),
           subtitle: Text(searchState.results[index].channelTitle),
+          onTap: () async{
+            final videoId = searchState.results[index].id;
+            final streamUrl = await youtubeService.getStreamUrl(videoId!);
+
+            // 3. プレイヤーにURLをセットして再生
+            final player = ref.read(audioPlayerProvider);
+            await player.setUrl(streamUrl);
+            player.play();
+          }
         );
       },
     );

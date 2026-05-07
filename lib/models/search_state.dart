@@ -12,7 +12,7 @@ class SearchState {
   
   final SearchLifecycle lifecycle;
   final String query;
-  final List<Video> results; // 仮にYouTubeVideoのリストで結果を表す
+  final List<MyVideo> results; // 仮にYouTubeVideoのリストで結果を表す
 
   SearchState({
     required this.lifecycle,
@@ -33,7 +33,7 @@ class SearchState {
   SearchState copyWith({
     SearchLifecycle? lifecycle,
     String? query,
-    List<Video>? results,
+    List<MyVideo>? results,
   }) {
     return SearchState(
       lifecycle: lifecycle ?? this.lifecycle,

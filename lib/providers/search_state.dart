@@ -25,12 +25,13 @@ class SearchStateNotifier extends _$SearchStateNotifier {
       state = state.copyWith(lifecycle: lifecycle, query: query, results: []);
       return;
     }
-    List<Video> convertedResults = convertYoutubeVideo2Video(results!);
+    List<MyVideo> convertedResults = convertYoutubeVideo2MyVideo(results!);
     state = state.copyWith(lifecycle: lifecycle, query: query, results: convertedResults);
   }
 
-  List<Video> convertYoutubeVideo2Video(List<YouTubeVideo> youtubeVideos) {
-    return youtubeVideos.map((ytVideo) => Video(
+  List<MyVideo> convertYoutubeVideo2MyVideo(List<YouTubeVideo> youtubeVideos) {
+    return youtubeVideos.map((ytVideo) => MyVideo(
+      id: ytVideo.id ?? '',
       url: ytVideo.url,
       title: ytVideo.title,
       channelTitle: ytVideo.channelTitle,
